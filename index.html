@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="🏠 Explore premium properties in stunning 3D. Immersive 360° virtual tours, AI-powered guidance, and luxury real estate listings. Find your dream home today! ✨">
+    <meta name="keywords" content="real estate, 3D property tours, virtual reality, luxury homes, property explorer, AI real estate assistant">
+    <title>Nova Realty | Explore Properties in 3D - Premium Real Estate Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🏛️</span>
+                <span class="logo-text">NOVA REALTY</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="explorer.html" class="nav-link">Explore</a></li>
+                <li><a href="agents.html" class="nav-link">Agents</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="hero-3d-container">
+                <div class="rotating-cityscape"></div>
+            </div>
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-line">Explore Properties in 3D</span>
+                <span class="title-line">Walk Through Homes Before You Visit</span>
+            </h1>
+            <p class="hero-subtitle">
+                Immersive 360° tours • AI guidance • Real-time filters • Premium listings
+            </p>
+            <div class="hero-cta">
+                <a href="explorer.html" class="btn btn-primary">
+                    <span>Explore Properties</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <button class="btn btn-secondary" id="openChatbot">
+                    <span>Talk to AI Agent</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2C5.58 2 2 5.13 2 9C2 10.5 2.5 11.9 3.3 13.1L2 18L7.1 16.7C8.2 17.4 9.55 17.8 11 17.8C15.42 17.8 19 14.67 19 10.8C19 6.93 15.42 2 10 2Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <span>Scroll to explore</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Search Filters Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-card glass-card">
+                <h2 class="section-title">Find Your Dream Property</h2>
+                <div class="search-filters">
+                    <div class="filter-group">
+                        <label>Location</label>
+                        <select id="filterLocation" class="filter-input">
+                            <option value="">All Locations</option>
+                            <option value="new-york">New York</option>
+                            <option value="los-angeles">Los Angeles</option>
+                            <option value="miami">Miami</option>
+                            <option value="chicago">Chicago</option>
+                            <option value="san-francisco">San Francisco</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Price Range</label>
+                        <div class="price-range">
+                            <input type="range" id="priceRange" min="0" max="10000000" value="5000000" step="100000" class="range-slider">
+                            <div class="price-display">
+                                <span>$<span id="minPrice">0</span></span>
+                                <span>$<span id="maxPrice">10,000,000</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>Bedrooms</label>
+                        <select id="filterBedrooms" class="filter-input">
+                            <option value="">Any</option>
+                            <option value="1">1+</option>
+                            <option value="2">2+</option>
+                            <option value="3">3+</option>
+                            <option value="4">4+</option>
+                            <option value="5">5+</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary search-btn" id="searchBtn">
+                        <span>Search Properties</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M9 17C13.4183 17 17 13.4183 17 9C17 4.58172 13.4183 1 9 1C4.58172 1 1 4.58172 1 9C1 13.4183 4.58172 17 9 17Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M19 19L14.65 14.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties Section -->
+    <section class="featured-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Properties</h2>
+                <p class="section-subtitle">Discover luxury homes with immersive 3D tours</p>
+            </div>
+            <div class="properties-grid" id="propertiesGrid">
+                <!-- Properties will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose Nova Realty</h2>
+                <p class="section-subtitle">Experience the future of real estate</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">🏛️</div>
+                    <h3>3D Virtual Tours</h3>
+                    <p>Walk through properties in stunning 360° detail before scheduling a visit</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Smart AI Assistant</h3>
+                    <p>Get instant answers and personalized property recommendations from Nova</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast Booking</h3>
+                    <p>Schedule viewings instantly with verified agents and seamless booking</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>Verified Listings</h3>
+                    <p>All properties are verified, accurate, and updated in real-time</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>NOVA REALTY</h3>
+                    <p>The future of real estate exploration</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="explorer.html">Explore</a></li>
+                        <li><a href="agents.html">Agents</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@novarealty.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Nova Realty. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Chatbot Toggle -->
+    <button class="chatbot-toggle" id="chatbotToggle" aria-label="Open chatbot">
+        🤖
+    </button>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <div class="chatbot-avatar">🤖</div>
+                <div>
+                    <h4>Nova</h4>
+                    <p>Your AI Property Guide</p>
+                </div>
+            </div>
+            <button class="chatbot-close" id="closeChatbot">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="chatbot-message bot-message">
+                <div class="message-content">
+                    <p>Hello! I'm Nova, your AI Property Guide. How can I help you find your dream property today?</p>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input-container">
+            <input type="text" id="chatbotInput" placeholder="Ask me about properties..." class="chatbot-input">
+            <button id="chatbotSend" class="chatbot-send">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M18 2L9 11M18 2L12 18L9 11M18 2L2 8L9 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="🔍 Explore premium properties in immersive 3D. Walk through luxury homes with 360° virtual tours. Find your perfect property today! ✨">
+    <title>Property Explorer | Nova Realty - 3D Property Tours</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🏛️</span>
+                <span class="logo-text">NOVA REALTY</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="explorer.html" class="nav-link active">Explore</a></li>
+                <li><a href="agents.html" class="nav-link">Agents</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Property Explorer Main -->
+    <main class="explorer-main">
+        <div class="explorer-container">
+            <!-- 360° Viewer Section -->
+            <div class="viewer-section">
+                <div class="viewer-header">
+                    <h1 id="propertyTitle" class="viewer-title">Loading Property...</h1>
+                    <div class="viewer-actions">
+                        <button class="btn-icon" id="fullscreenBtn" title="Fullscreen">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M3 3H7V5H5V7H3V3ZM13 3H17V7H15V5H13V3ZM3 13H5V15H7V17H3V13ZM15 13V15H17V17H13V15H15V13Z" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="viewer-wrapper glass-card">
+                    <div id="panoramaViewer" class="panorama-viewer">
+                        <div class="viewer-placeholder">
+                            <div class="loading-spinner"></div>
+                            <p>Loading 360° Tour...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewer-controls">
+                    <button class="control-btn" id="prevProperty">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Previous
+                    </button>
+                    <button class="control-btn" id="nextProperty">
+                        Next
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Property Details Sidebar -->
+            <aside class="property-sidebar">
+                <div class="sidebar-content">
+                    <!-- Price -->
+                    <div class="property-price">
+                        <span class="price-amount" id="propertyPrice">$0</span>
+                        <span class="price-label">Asking Price</span>
+                    </div>
+
+                    <!-- Key Details -->
+                    <div class="property-details-grid">
+                        <div class="detail-item">
+                            <div class="detail-icon">📍</div>
+                            <div>
+                                <div class="detail-label">Location</div>
+                                <div class="detail-value" id="propertyLocation">-</div>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">🛏️</div>
+                            <div>
+                                <div class="detail-label">Bedrooms</div>
+                                <div class="detail-value" id="propertyBedrooms">-</div>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">🚿</div>
+                            <div>
+                                <div class="detail-label">Bathrooms</div>
+                                <div class="detail-value" id="propertyBathrooms">-</div>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">📐</div>
+                            <div>
+                                <div class="detail-label">Square Meters</div>
+                                <div class="detail-value" id="propertySize">-</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="property-description">
+                        <h3>About This Property</h3>
+                        <p id="propertyDescription">Loading description...</p>
+                    </div>
+
+                    <!-- Agent Info -->
+                    <div class="property-agent">
+                        <h3>Listing Agent</h3>
+                        <div class="agent-card-mini">
+                            <div class="agent-avatar-mini" id="agentAvatar">👤</div>
+                            <div>
+                                <div class="agent-name-mini" id="agentName">-</div>
+                                <div class="agent-title-mini">Real Estate Agent</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="property-actions">
+                        <button class="btn btn-primary btn-block" id="bookViewingBtn">
+                            <span>Book a Viewing</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 2V10M10 10L13 7M10 10L7 7M18 10C18 14.4183 14.4183 18 10 18C5.58172 18 2 14.4183 2 10C2 5.58172 5.58172 2 10 2C14.4183 2 18 5.58172 18 10Z" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                        <button class="btn btn-secondary btn-block" id="askAIBtn">
+                            <span>Ask AI About This Property</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 2C5.58 2 2 5.13 2 9C2 10.5 2.5 11.9 3.3 13.1L2 18L7.1 16.7C8.2 17.4 9.55 17.8 11 17.8C15.42 17.8 19 14.67 19 10.8C19 6.93 15.42 2 10 2Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Gallery -->
+                    <div class="property-gallery">
+                        <h3>Gallery</h3>
+                        <div class="gallery-grid" id="propertyGallery">
+                            <!-- Gallery images will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="property-map">
+                        <h3>Location</h3>
+                        <div class="map-container glass-card">
+                            <div id="propertyMap" class="map-placeholder">
+                                <p>📍 Interactive Map</p>
+                                <p class="map-note">Map integration ready</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2>Book a Viewing</h2>
+                <button class="modal-close" id="closeBookingModal">×</button>
+            </div>
+            <form class="booking-form" id="bookingForm">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" required>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Date</label>
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Time</label>
+                    <input type="time" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Schedule Viewing</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>NOVA REALTY</h3>
+                    <p>The future of real estate exploration</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="explorer.html">Explore</a></li>
+                        <li><a href="agents.html">Agents</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@novarealty.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Nova Realty. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Chatbot Toggle -->
+    <button class="chatbot-toggle" id="chatbotToggle" aria-label="Open chatbot">
+        🤖
+    </button>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <div class="chatbot-avatar">🤖</div>
+                <div>
+                    <h4>Nova</h4>
+                    <p>Your AI Property Guide</p>
+                </div>
+            </div>
+            <button class="chatbot-close" id="closeChatbot">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="chatbot-message bot-message">
+                <div class="message-content">
+                    <p>Hello! I'm Nova, your AI Property Guide. How can I help you find your dream property today?</p>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input-container">
+            <input type="text" id="chatbotInput" placeholder="Ask me about properties..." class="chatbot-input">
+            <button id="chatbotSend" class="chatbot-send">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M18 2L9 11M18 2L12 18L9 11M18 2L2 8L9 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="explorer.js"></script>
+</body>
+</html>
+

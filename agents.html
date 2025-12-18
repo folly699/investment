@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="👥 Meet our expert real estate agents. Professional, verified agents ready to help you find your perfect property. Contact us today! ✨">
+    <title>Our Agents | Nova Realty - Expert Real Estate Professionals</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🏛️</span>
+                <span class="logo-text">NOVA REALTY</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="explorer.html" class="nav-link">Explore</a></li>
+                <li><a href="agents.html" class="nav-link active">Agents</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Agents Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Our Expert Agents</h1>
+            <p class="page-subtitle">Professional real estate specialists ready to guide you</p>
+        </div>
+    </section>
+
+    <!-- Agents Grid -->
+    <section class="agents-section">
+        <div class="container">
+            <div class="agents-grid" id="agentsGrid">
+                <!-- Agents will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card glass-card">
+                <h2>Can't Find What You're Looking For?</h2>
+                <p>Chat with Nova, our AI Property Guide, for instant assistance</p>
+                <button class="btn btn-primary" id="openChatbotCTA">
+                    <span>Talk to AI Agent</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2C5.58 2 2 5.13 2 9C2 10.5 2.5 11.9 3.3 13.1L2 18L7.1 16.7C8.2 17.4 9.55 17.8 11 17.8C15.42 17.8 19 14.67 19 10.8C19 6.93 15.42 2 10 2Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>NOVA REALTY</h3>
+                    <p>The future of real estate exploration</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="explorer.html">Explore</a></li>
+                        <li><a href="agents.html">Agents</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@novarealty.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Nova Realty. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Chatbot Toggle -->
+    <button class="chatbot-toggle" id="chatbotToggle" aria-label="Open chatbot">
+        🤖
+    </button>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <div class="chatbot-avatar">🤖</div>
+                <div>
+                    <h4>Nova</h4>
+                    <p>Your AI Property Guide</p>
+                </div>
+            </div>
+            <button class="chatbot-close" id="closeChatbot">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="chatbot-message bot-message">
+                <div class="message-content">
+                    <p>Hello! I'm Nova, your AI Property Guide. How can I help you find your dream property today?</p>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input-container">
+            <input type="text" id="chatbotInput" placeholder="Ask me about properties..." class="chatbot-input">
+            <button id="chatbotSend" class="chatbot-send">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M18 2L9 11M18 2L12 18L9 11M18 2L2 8L9 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="agents.js"></script>
+</body>
+</html>
+
